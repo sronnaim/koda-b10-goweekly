@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	inventory "github.com/sronnaim/inventory/internal"
+	inventory "github.com/sronnaim/koda-b10-weekly8/inventory/internal"
 )
 
 func main() {
