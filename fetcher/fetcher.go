@@ -6,7 +6,7 @@ import (
 	"time"
 )
 
-func WebFetcher(url string) string {
+func WebFetcher(url string, ch chan<- string) {
 	time.Sleep(time.Duration(rand.Intn(int(time.Second))))
-	return fmt.Sprintf("Fetched: %s", url)
+	ch <- fmt.Sprintf("Fetched: %s", url)
 }
