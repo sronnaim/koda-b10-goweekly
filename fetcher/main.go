@@ -31,15 +31,17 @@ func fetchManyWg(urls []string) {
 func fetchManyCh(urls []string) {
 	ch := make(chan string)
 
-	for _, url := range urls {
+	for i, url := range urls {
 		go func() {
 			ch <- WebFetcher(url)
+
+			if i == len(urls)-1 {
+				close(ch)
+			}
 		}()
 	}
 
-	for range len(urls) {
-		log.Println(<-ch)
+	for res := range ch {
+		log.Println(res)
 	}
-
-	close(ch)
 }
