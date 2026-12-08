@@ -1,11 +1,11 @@
-package main
+package shape
 
 import (
 	"fmt"
 	"math"
 )
 
-func main() {
+func HandleShape() {
 	tubes := []Tube{
 		NewTube(1, 1),
 		NewTube(3, 5),

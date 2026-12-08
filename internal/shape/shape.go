@@ -1,4 +1,4 @@
-package main
+package shape
 
 type IShape interface {
 	Area() float64

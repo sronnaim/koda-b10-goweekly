@@ -1,19 +1,17 @@
-package main
+package inventory
 
 import (
 	"fmt"
-
-	inventory "github.com/sronnaim/koda-b10-weekly8/inventory/internal"
 )
 
-func main() {
-	invMgr := inventory.NewInvManager()
+func HandleInvManager() {
+	invMgr := NewInvManager()
 
-	item1 := inventory.NewItem("idm-gr-aceh-90g", "Indomie Mi Goreng Aceh 90g", 100)
-	item2 := inventory.NewItem("idm-tr-kr-89g", "Indomie Tori Kara Ramen 89g", 100)
-	item3 := inventory.NewItem("idm-kr-grs-90g", "Indomie Mi Keriting Goreng Spesial 90g", 100)
+	item1 := NewItem("idm-gr-aceh-90g", "Indomie Mi Goreng Aceh 90g", 100)
+	item2 := NewItem("idm-tr-kr-89g", "Indomie Tori Kara Ramen 89g", 100)
+	item3 := NewItem("idm-kr-grs-90g", "Indomie Mi Keriting Goreng Spesial 90g", 100)
 
-	newItems := [4]inventory.Item{item1, item2, item3, item3}
+	newItems := [4]Item{item1, item2, item3, item3}
 
 	for _, ni := range newItems {
 		if err := invMgr.AddItem(ni); err != nil {

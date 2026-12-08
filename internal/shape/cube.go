@@ -1,4 +1,4 @@
-package main
+package shape
 
 type Cube struct {
 	Side uint64
