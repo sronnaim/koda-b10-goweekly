@@ -1,12 +1,35 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"log"
+	"sync"
+)
 
 func main() {
 	urls := [5]string{"url1", "url2", "url3", "url4", "url5"}
 
-	ch := make(chan string, len(urls))
-	results := make([]string, 0, len(urls))
+	fmt.Println("===============Fetch With WaitGroup===============")
+	fetchManyWg(urls[:])
+	fmt.Println("===============Fetch With channel===============")
+	fetchManyCh(urls[:])
+}
+
+func fetchManyWg(urls []string) {
+	var wg sync.WaitGroup
+
+	for _, url := range urls {
+		wg.Go(func() {
+			result := WebFetcher(url)
+			log.Println(result)
+		})
+	}
+
+	wg.Wait()
+}
+
+func fetchManyCh(urls []string) {
+	ch := make(chan string)
 
 	for _, url := range urls {
 		go func() {
@@ -14,8 +37,9 @@ func main() {
 		}()
 	}
 
-	for i := range urls {
-		results = append(results, <-ch)
-		fmt.Println(results[i])
+	for range len(urls) {
+		log.Println(<-ch)
 	}
+
+	close(ch)
 }
