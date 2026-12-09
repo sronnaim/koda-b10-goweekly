@@ -18,6 +18,8 @@ func FetchMany(urls []string) {
 	ch := make(chan string)
 
 	go func() {
+		defer close(ch)
+
 		for _, url := range urls {
 			wg.Go(func() {
 				WebFetcher(url, ch)
@@ -25,7 +27,6 @@ func FetchMany(urls []string) {
 		}
 
 		wg.Wait()
-		close(ch)
 	}()
 
 	for result := range ch {
